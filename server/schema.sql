@@ -24,4 +24,3 @@ CREATE UNIQUE INDEX IF NOT EXISTS manutencao_aberta ON manutencoes(equipamentoId
 CREATE TABLE IF NOT EXISTS movimentacoes (
   id INTEGER PRIMARY KEY AUTOINCREMENT, ts TEXT NOT NULL, texto TEXT NOT NULL
 );
-s

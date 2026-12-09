@@ -56,9 +56,9 @@ Nesta etapa, a camada simulada utiliza as funções já existentes em `store.js`
 1. Abra a pasta `client/` no Visual Studio Code.
 2. Utilize a extensão **Live Server** (Ritwick Dey): clique com o botão direito em `index.html` e selecione **Open with Live Server**. O navegador abrirá a aplicação em um endereço local, normalmente `http://127.0.0.1:5500`.
 3. Abra Equipamentos e consulte a listagem. O indicador “Consultando equipamentos...” deverá aparecer brevemente.
-5. Cadastre um equipamento válido. Durante o envio, deverá aparecer “Enviando dados do equipamento...”; ao final, a mensagem de sucesso e o novo item deverão aparecer.
-6. Acesse Empréstimos e registre um empréstimo para um equipamento disponível. Confira a mensagem de sucesso e a atualização do histórico.
-7. Repita a consulta e o envio na tela de Manutenções.
+4. Cadastre um equipamento válido. Durante o envio, deverá aparecer “Enviando dados do equipamento...”; ao final, a mensagem de sucesso e o novo item deverão aparecer.
+5. Acesse Empréstimos e registre um empréstimo para um equipamento disponível. Confira a mensagem de sucesso e a atualização do histórico.
+6. Repita a consulta e o envio na tela de Manutenções.
 
 ### Testar erro de comunicação
 
@@ -89,4 +89,8 @@ Nesta etapa, a camada simulada utiliza as funções já existentes em `store.js`
 
 ## 8. Limitações desta versão
 
-A comunicação desta etapa é simulada e não utiliza uma API REST hospedada. Os dados continuam no `localStorage`, como na etapa anterior. O uso de `fetch()` com endpoints reais e a integração com Java/Spring Boot ficam para a etapa de back-end, sem impedir a evolução da arquitetura atual.
+A comunicação desta etapa é simulada e não utiliza uma API REST hospedada. Os dados continuam no `localStorage`, como na etapa anterior. O uso de `fetch()` com endpoints reais ficou para a etapa de back-end, sem impedir a evolução da arquitetura atual.
+
+## 9. Evolução nas etapas seguintes
+
+A camada simulada foi pensada para ser trocada sem alterar as telas. Na Etapa 06, `client/js/api/ferrum-api.js` passou a usar `fetch()` contra a API REST própria (`/api/...`), mantendo a mesma função `requisicao()` usada pelos serviços. O back-end foi implementado em Node.js, e não em Java/Spring Boot como previsto inicialmente; o motivo está explicado no [documento da Etapa 06](etapa-06.md). Na Etapa 08, a comunicação passou para `web/src/api/cliente.js`, também com `fetch()`.

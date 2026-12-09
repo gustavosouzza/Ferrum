@@ -1,0 +1,71 @@
+/* Complementos da Etapa 08: componentes que não existiam na versão sem framework. */
+
+.visualmente-oculto {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Links com aparência de botão pequeno, usados nas ações da tabela */
+a.btn-link {display:inline-flex;align-items:center;border-radius:7px;font-weight:650;text-decoration:none}
+a.btn-link:hover,.btn-link:hover {background:#e1eaee}
+.btn-perigo:hover {background:#f8e1d6}
+.acoes-linha {display:inline-flex;flex-wrap:wrap;gap:2px}
+td a:not(.btn-link) {color:var(--ink);text-decoration-color:#b9c3c7;text-underline-offset:3px}
+td a:not(.btn-link):hover {color:var(--link)}
+
+/* Botão de ação destrutiva */
+button.perigo {background:#fff;border-color:#e3b5a4;color:#953f29}
+button.perigo:hover {background:#fcf0e9}
+.dialogo button.perigo {background:#b8482b;border-color:#b8482b;color:white}
+.dialogo button.perigo:hover {background:#9c3c23}
+
+/* Cabeçalho de página com várias ações */
+.page-actions {display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:9px}
+.page-actions .dica-campo {flex-basis:100%;text-align:right}
+.page-head h1 {overflow-wrap:anywhere}
+.voltar {font-size:14px;margin-bottom:-10px}
+.voltar a {color:var(--muted);text-decoration:none;font-weight:600}
+.voltar a:hover {color:var(--ink)}
+
+/* Carregamento, vazio e erro */
+.carregando {display:flex;align-items:center;gap:10px;color:var(--muted)}
+.spinner {width:16px;height:16px;border-radius:50%;border:2px solid #c8d3d7;border-top-color:#df6839;animation:girar .8s linear infinite;flex:none}
+@keyframes girar {to {transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce) {.spinner {animation:none}}
+.estado-vazio {color:var(--muted);padding:6px 0}
+.erro-consulta {display:grid;gap:10px;justify-items:start}
+form > .alerta {margin-bottom:16px}
+fieldset:disabled {opacity:.75}
+
+/* Contagem ao lado do título da lista */
+.contagem {position:absolute;right:24px;top:28px;font-size:13px;color:var(--muted)}
+
+/* Linha de empréstimo atrasado */
+tr.linha-atrasada td {background:#fffaf7}
+
+/* Dados do equipamento na tela de detalhes */
+.detalhes {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 24px}
+.detalhes dt {font-size:12px;font-weight:650;color:var(--muted);margin-bottom:4px}
+.detalhes dd {margin:0;font-weight:600}
+.detalhes .largo {grid-column:1/-1}
+.detalhes .largo dd {font-weight:400}
+
+/* Janela de confirmação */
+.dialogo {border:1px solid var(--edge);border-radius:12px;padding:24px;max-width:min(440px,calc(100% - 32px));color:var(--ink);box-shadow:0 20px 50px rgba(18,32,42,.25)}
+.dialogo::backdrop {background:rgba(20,32,40,.45)}
+.dialogo h2 {font:600 26px/1.1 var(--display);margin-bottom:12px}
+.dialogo-corpo {font-size:15px;color:#33434d}
+.dialogo-acoes {display:flex;justify-content:flex-end;gap:9px;margin-top:22px}
+
+/* Notificações temporárias */
+.notificacoes {position:fixed;right:20px;bottom:20px;z-index:10;display:grid;gap:8px;width:min(380px,calc(100% - 40px))}
+.notificacao {display:flex;align-items:start;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:9px;font-size:14px;font-weight:550;box-shadow:0 8px 24px rgba(18,32,42,.16);background:#edf3f7}
+.notificacao .fechar {min-height:0;padding:0 4px;border:0;background:transparent;font-size:20px;line-height:1;color:inherit}
+
+@media (max-width:1023px) {
+  .detalhes {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:639px) {
+  .page-actions {justify-content:flex-start}
+  .page-actions .dica-campo {text-align:left}
+  .contagem {position:static;margin:-12px 0 12px}
+  .detalhes {grid-template-columns:1fr}
+  td[data-label="Ações"] .acoes-linha {justify-content:flex-end}
+}

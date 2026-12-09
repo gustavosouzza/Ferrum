@@ -1,4 +1,4 @@
-import { hojeISO } from "../client/js/formatacao.js";
+import { hojeISO } from "./constantes.js";
 
 export function seedData() {
   return {

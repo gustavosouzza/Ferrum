@@ -24,6 +24,9 @@ Thumbs.db
 # Dependências
 node_modules/
 
+# Build do React (gerado por npm run build)
+web/dist/
+
 # Testes automatizados locais
 tests/
 playwright.config.js

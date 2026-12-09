@@ -405,3 +405,18 @@ A proposta será considerada bem-sucedida se permitir desenvolver uma aplicaçã
 - apresentar informações gerais da utilização dos equipamentos;
 - evoluir progressivamente conforme os conteúdos da disciplina;
 - manter separação adequada entre interface, servidor, regras de negócio e persistência.
+
+## 16. Decisões tomadas durante o desenvolvimento
+
+Esta proposta foi mantida como entregue na Etapa 01. As seções 9, 10 e 14 deixavam em aberto algumas tecnologias e decisões, definidas ao longo do semestre:
+
+| Item | Previsto na proposta | Adotado | Onde está explicado |
+|---|---|---|---|
+| Servidor | Java, Spring Boot, Spring Data JPA, Maven | Node.js 24 com módulos nativos (`node:http`) | [Etapa 06](etapa-06.md) |
+| Banco de dados | PostgreSQL | SQLite (relacional), via `node:sqlite` | [Etapa 07](etapa-07.md) |
+| Front-end | HTML, CSS e JavaScript; framework a avaliar | HTML, CSS e JavaScript nas Etapas 02 a 07; React 19 com Vite na Etapa 08 | [Etapa 08](etapa-08.md) |
+| Categoria | Entidade com cadastro próprio | Lista fixa de quatro categorias | [Etapa 07](etapa-07.md) |
+| Devolução | Entidade separada | Dados da devolução guardados no próprio empréstimo | [Etapa 07](etapa-07.md) |
+| Usuário | Entidade do domínio | Nome do responsável no empréstimo (sem autenticação) | [Etapa 07](etapa-07.md) |
+
+A arquitetura do diagrama da seção 10 foi mantida: interface → API REST (HTTP/JSON) → regras de negócio → banco de dados.

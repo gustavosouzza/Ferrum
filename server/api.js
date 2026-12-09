@@ -1,5 +1,5 @@
 import * as dominio from "./dominio.js";
-import { CATEGORIAS, SITUACOES_EQUIPAMENTO, hojeISO } from "../client/js/formatacao.js";
+import { CATEGORIAS, SITUACOES_EQUIPAMENTO, hojeISO } from "./constantes.js";
 
 export class ErroHttp extends Error {
   constructor(status, mensagem, erros = { geral: mensagem }) {
@@ -35,10 +35,11 @@ const rotas = [
     pendentes: dominio.listarEmprestimosAbertos(db),
     movimentacoes: dominio.getMovimentacoesRecentes(db, 6), hoje: hojeISO()
   })],
-  ["GET", "/api/equipamentos", (db, p) => dominio.listarEquipamentos(db, p.filtros)],
-  ["GET", "/api/equipamentos/:id", (db, p) => equipamento(db, p.id)],
-  ["POST", "/api/equipamentos", (db, p) => salvarEquipamento(db, p)],
-  ["PUT", "/api/equipamentos/:id", (db, p) => salvarEquipamento(db, p)],
+  ["GET", "/api/categorias", () => Object.entries(CATEGORIAS).map(([valor, rotulo]) => ({ valor, rotulo }))],
+  ["GET", "/api/equipamentos", (db, p) => dominio.listarEquipamentos(db, p.filtros).map(e => resumo(db, e))],
+  ["GET", "/api/equipamentos/:id", (db, p) => resumo(db, equipamento(db, p.id))],
+  ["POST", "/api/equipamentos", (db, p) => resumo(db, salvarEquipamento(db, p))],
+  ["PUT", "/api/equipamentos/:id", (db, p) => resumo(db, salvarEquipamento(db, p))],
   ["DELETE", "/api/equipamentos/:id", (db, p) => {
     equipamento(db, p.id);
     entidade(dominio.excluirEquipamento(db, p.id));
@@ -70,16 +71,27 @@ function equipamento(db, id) {
 
 function salvarEquipamento(db, { id, dados }) {
   const anterior = id && equipamento(db, id);
-  if (!Object.hasOwn(CATEGORIAS, dados.categoria)) throw new ErroHttp(422, "Categoria inválida.", { categoria: "Selecione uma categoria válida." });
+  if (dados.categoria && !Object.hasOwn(CATEGORIAS, dados.categoria)) throw new ErroHttp(422, "Categoria inválida.", { categoria: "Selecione uma categoria válida." });
   if (dados.situacao && !Object.hasOwn(SITUACOES_EQUIPAMENTO, dados.situacao)) throw new ErroHttp(422, "Situação inválida.");
   if (anterior && dados.situacao && anterior.situacao !== dados.situacao) throw new ErroHttp(409, "Altere a situação pela operação de empréstimo ou manutenção.");
   const resultado = id ? dominio.editarEquipamento(db, id, dados) : dominio.adicionarEquipamento(db, dados);
   return entidade(resultado, "equipamento");
 }
 
+// Cópia do equipamento com a indicação de histórico, usada pela interface para
+// saber se a exclusão é permitida. A cópia evita gravar o campo no banco.
+function resumo(db, item) {
+  const possuiHistorico = db.emprestimos.some(e => e.equipamentoId === item.id) ||
+    db.manutencoes.some(m => m.equipamentoId === item.id);
+  return { ...item, possuiHistorico };
+}
+
 function historico(db, itens, { filtros }) {
   const nomes = new Map(db.equipamentos.map(e => [e.id, e.nome]));
-  return itens.filter(i => !filtros.situacao || i.situacao === filtros.situacao)
+  const equipamentoId = Number(filtros.equipamentoId) || null;
+  return itens
+    .filter(i => !filtros.situacao || i.situacao === filtros.situacao)
+    .filter(i => !equipamentoId || i.equipamentoId === equipamentoId)
     .map(i => ({ ...i, equipamentoNome: nomes.get(i.equipamentoId) }));
 }
 
