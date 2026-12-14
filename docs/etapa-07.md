@@ -1,5 +1,7 @@
 # Etapa 07 — Persistência e CRUD com banco de dados
 
+> **Atualização posterior à entrega:** depois da Etapa 08, o banco passou de SQLite para PostgreSQL, com o mesmo modelo de tabelas e as mesmas regras. Este documento descreve a Etapa 07 como foi entregue (tag `etapa-07`); a troca está explicada em [banco-postgresql.md](banco-postgresql.md).
+
 ## 1. Escolha do banco
 
 Foi usado o **SQLite**, um banco relacional, acessado pelo driver nativo `node:sqlite` do Node.js 24.

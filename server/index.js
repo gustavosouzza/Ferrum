@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { resolve, join, sep, extname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { resolver, ErroHttp } from "./api.js";
-import { executar } from "./repositorio.js";
+import { iniciar, executar, descricaoBanco, explicarErroDeConexao } from "./repositorio.js";
 
 // A partir da Etapa 08 a interface é a aplicação React compilada (npm run build).
 const publico = fileURLToPath(new URL("../web/dist", import.meta.url));
@@ -56,7 +56,7 @@ const servidor = createServer(async (req, res) => {
       resolver(req.method, url, precisaCorpo ? {} : undefined);
       const dados = precisaCorpo ? await corpo(req) : undefined;
       const acao = resolver(req.method, url, dados);
-      const resultado = executar(req.method !== "GET", acao);
+      const resultado = await executar(req.method !== "GET", acao);
       const status = req.method === "POST" ? 201 : req.method === "DELETE" ? 204 : 200;
       if (status === 201 && url.pathname.replace(/\/$/, "") === "/api/equipamentos") {
         res.setHeader("Location", "/api/equipamentos/" + resultado.id);
@@ -81,5 +81,15 @@ const servidor = createServer(async (req, res) => {
     res.end(JSON.stringify({ ok: false, mensagem, erros: erro.erros || { geral: mensagem } }));
   }
 });
+// Conecta ao PostgreSQL (e cria banco e tabelas na primeira vez) antes de aceitar requisições.
+try {
+  await iniciar();
+} catch (erro) {
+  console.error(explicarErroDeConexao(erro));
+  process.exit(1);
+}
 const porta = Number(process.env.PORT || 3000);
-servidor.listen(porta, "127.0.0.1", () => console.log("Ferrum em http://127.0.0.1:" + servidor.address().port));
+servidor.listen(porta, "127.0.0.1", () => {
+  console.log("Banco de dados: PostgreSQL em " + descricaoBanco());
+  console.log("Ferrum em http://127.0.0.1:" + servidor.address().port);
+});

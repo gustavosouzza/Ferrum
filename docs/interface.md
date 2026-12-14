@@ -1,6 +1,6 @@
 # Interface do Ferrum — identidade visual e componentes
 
-Este documento descreve o redesign da interface feito depois da Etapa 08. Só a camada visual mudou: a API, o banco SQLite, as rotas, o estado global (Context + `useReducer`) e as regras de negócio continuam os mesmos.
+Este documento descreve o redesign da interface feito depois da Etapa 08. Só a camada visual mudou: a API, o banco de dados, as rotas, o estado global (Context + `useReducer`) e as regras de negócio continuam os mesmos.
 
 ## Identidade
 
