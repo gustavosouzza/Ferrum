@@ -6,6 +6,7 @@ import CabecalhoPagina from "../componentes/ui/CabecalhoPagina.jsx";
 import Secao from "../componentes/ui/Secao.jsx";
 import Carregando from "../componentes/ui/Carregando.jsx";
 import MensagemErro from "../componentes/ui/MensagemErro.jsx";
+import Icone from "../componentes/ui/Icone.jsx";
 import FormEquipamento from "../componentes/equipamentos/FormEquipamento.jsx";
 import EquipamentoInexistente from "./EquipamentoInexistente.jsx";
 
@@ -26,12 +27,12 @@ export default function EquipamentoEditar() {
 
   return (
     <>
-      <p className="voltar"><Link to={`/equipamentos/${id}`}>← Voltar para o equipamento</Link></p>
+      <p className="voltar"><Link to={`/equipamentos/${id}`}><Icone nome="voltar" tamanho={16} />Voltar para o equipamento</Link></p>
       <CabecalhoPagina titulo={dados ? `Editar ${dados.nome}` : "Editar equipamento"} />
       {carregando && !dados && <Carregando mensagem="Consultando equipamento..." />}
       {erro && <MensagemErro erro={erro} aoTentarNovamente={recarregar} />}
       {dados && (
-        <Secao titulo="Dados do cadastro">
+        <Secao titulo="Dados do equipamento" descricao="Altere os dados de cadastro e salve para atualizar o equipamento." className="formulario">
           <FormEquipamento
             key={dados.id}
             inicial={dados}

@@ -35,10 +35,10 @@ export default function FormManutencao({ equipamentos, equipamentoInicial = "", 
       <fieldset disabled={enviando}>
         <legend>Dados da manutenção</legend>
         <Campo rotulo="Equipamento" nome="equipamentoId" tipo="select" vazio="Selecione um equipamento"
-          opcoes={opcoes} valor={v.equipamentoId} aoAlterar={alterar} erro={erros.equipamento} />
+          opcoes={opcoes} valor={v.equipamentoId} aoAlterar={alterar} erro={erros.equipamento} largo />
         <Campo rotulo="Situação" nome="situacao" tipo="select" opcoes={SITUACOES} valor={v.situacao} aoAlterar={alterar} />
-        <Campo rotulo="Problema ou serviço" nome="descricao" tipo="textarea" valor={v.descricao} aoAlterar={alterar} erro={erros.descricao} />
         <Campo rotulo="Data de início" nome="dataInicio" tipo="date" valor={v.dataInicio} aoAlterar={alterar} erro={erros.dataInicio} />
+        <Campo rotulo="Problema ou serviço" nome="descricao" tipo="textarea" valor={v.descricao} aoAlterar={alterar} erro={erros.descricao} />
         <Campo rotulo="Observações" nome="observacoes" tipo="textarea" valor={v.observacoes} aoAlterar={alterar} />
       </fieldset>
       <p><button type="submit" disabled={enviando}>{enviando ? "Registrando..." : "Registrar manutenção"}</button></p>

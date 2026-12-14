@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef } from "react";
+import Icone from "./Icone.jsx";
 
 /**
  * Janela de confirmação baseada no elemento <dialog> nativo,
@@ -21,6 +22,7 @@ export default function DialogoConfirmacao({ aberto, titulo, children, rotuloCon
       aria-labelledby={idTitulo}
       onCancel={(evento) => { evento.preventDefault(); if (!processando) aoCancelar(); }}
     >
+      <span className="dialogo-icone"><Icone nome="alerta" tamanho={20} /></span>
       <h2 id={idTitulo}>{titulo}</h2>
       <div className="dialogo-corpo">{children}</div>
       <p className="dialogo-acoes">

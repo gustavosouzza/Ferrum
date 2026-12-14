@@ -4,7 +4,7 @@ import { useId } from "react";
  * Campo de formulário reutilizável: rótulo, controle e mensagem de erro.
  * tipo pode ser "text", "date", "textarea" ou "select" (com a lista em opcoes).
  */
-export default function Campo({ rotulo, nome, valor, aoAlterar, erro, dica, tipo = "text", opcoes, vazio, ...resto }) {
+export default function Campo({ rotulo, nome, valor, aoAlterar, erro, dica, tipo = "text", opcoes, vazio, largo = false, ...resto }) {
   const id = useId();
   const idErro = `${id}-erro`;
   const idDica = `${id}-dica`;
@@ -31,7 +31,7 @@ export default function Campo({ rotulo, nome, valor, aoAlterar, erro, dica, tipo
   } else controle = <input type={tipo} {...propsComuns} />;
 
   return (
-    <p className={tipo === "textarea" ? "campo-largo" : undefined}>
+    <p className={tipo === "textarea" || largo ? "campo-largo" : undefined}>
       <label htmlFor={id}>{rotulo}</label>
       {controle}
       {erro && <small className="erro-campo" id={idErro}>{erro}</small>}

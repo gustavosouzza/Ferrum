@@ -18,7 +18,7 @@ export default function EquipamentoNovo() {
   return (
     <>
       <CabecalhoPagina titulo="Novo equipamento" />
-      <Secao titulo="Dados do cadastro">
+      <Secao titulo="Dados do equipamento" descricao="Nome, patrimônio e categoria são obrigatórios. O patrimônio não pode se repetir." className="formulario">
         <FormEquipamento rotuloEnviar="Cadastrar equipamento" aoEnviar={salvar} aoCancelar={() => navigate("/equipamentos")} />
       </Secao>
     </>

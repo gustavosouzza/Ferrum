@@ -46,7 +46,6 @@ export default function FormEquipamento({ inicial, editando = false, rotuloEnvia
         <legend>Dados do equipamento</legend>
         <Campo rotulo="Nome" nome="nome" valor={v.nome} aoAlterar={alterar} erro={erros.nome} required autoFocus />
         <Campo rotulo="Identificação (patrimônio)" nome="identificacao" valor={v.identificacao} aoAlterar={alterar} erro={erros.identificacao} required />
-        <Campo rotulo="Descrição" nome="descricao" tipo="textarea" valor={v.descricao} aoAlterar={alterar} />
         <Campo rotulo="Categoria" nome="categoria" tipo="select" vazio="Selecione uma categoria" opcoes={categorias}
           valor={v.categoria} aoAlterar={alterar} erro={erros.categoria} required />
         <Campo rotulo="Situação" nome="situacao" tipo="select" opcoes={OPCOES_SITUACAO} valor={v.situacao} aoAlterar={alterar}
@@ -54,6 +53,7 @@ export default function FormEquipamento({ inicial, editando = false, rotuloEnvia
           dica={editando
             ? "A situação muda pelas telas de Empréstimos e Manutenções."
             : "Se escolher Emprestado ou Em manutenção, o registro correspondente é criado junto."} />
+        <Campo rotulo="Descrição" nome="descricao" tipo="textarea" valor={v.descricao} aoAlterar={alterar} />
 
         {!editando && v.situacao === "emprestado" && (
           <div>

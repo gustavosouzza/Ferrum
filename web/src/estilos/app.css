@@ -1,71 +1,128 @@
-/* Complementos da Etapa 08: componentes que não existiam na versão sem framework. */
+/* Componentes de página: indicadores, avisos, listas, filtros, detalhes, diálogos e notificações. */
 
-.visualmente-oculto {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* ---------- Indicadores (stat tiles) ---------- */
+.indicadores {display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px}
+.indicadores-3 {grid-template-columns: repeat(3, minmax(0, 1fr))}
+.indicador {display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 16px 18px; border: 1px solid var(--linha); border-radius: var(--raio); background: var(--superficie)}
+.indicador dt {display: flex; align-items: center; gap: 10px; color: var(--tinta-2); font-size: 13px; font-weight: 500}
+.indicador-icone {flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: var(--fundo); color: var(--tinta); font-size: 15px}
+.indicador-disponivel .indicador-icone {background: #e6f3e8; color: #0b6b1d}
+.indicador-emprestado .indicador-icone {background: #e8f1fc; color: #1d5fae}
+.indicador-manutencao .indicador-icone {background: #fdeee5; color: #b2480f}
+.indicador dd {display: grid; gap: 4px; margin-top: auto}
+.indicador-valor {color: var(--tinta); font-size: 30px; font-weight: 600; line-height: 1.1; letter-spacing: -.02em}
+.indicador-detalhe {display: inline-flex; align-items: center; gap: 5px; color: var(--tinta-2); font-size: 12.5px}
+.indicador-alerta {color: var(--critico-texto); font-weight: 600}
+.indicador-alerta .svg-icone {color: var(--critico)}
 
-/* Links com aparência de botão pequeno, usados nas ações da tabela */
-a.btn-link {display:inline-flex;align-items:center;border-radius:7px;font-weight:650;text-decoration:none}
-a.btn-link:hover,.btn-link:hover {background:#e1eaee}
-.btn-perigo:hover {background:#f8e1d6}
-.acoes-linha {display:inline-flex;flex-wrap:wrap;gap:2px}
-td a:not(.btn-link) {color:var(--ink);text-decoration-color:#b9c3c7;text-underline-offset:3px}
-td a:not(.btn-link):hover {color:var(--link)}
+/* ---------- Aviso crítico (devoluções atrasadas) ---------- */
+.aviso-critico {display: flex; align-items: center; gap: 14px; padding: 12px 14px 12px 16px; border: 1px solid var(--critico-borda); border-left: 4px solid var(--critico); border-radius: var(--raio); background: var(--superficie)}
+.aviso-icone {flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 9px; background: var(--critico-fundo); color: var(--critico)}
+.aviso-titulo {font-weight: 600}
+.aviso-texto {color: var(--tinta-2); font-size: 13px}
+.aviso-critico .button {margin-left: auto}
 
-/* Botão de ação destrutiva */
-button.perigo {background:#fff;border-color:#e3b5a4;color:#953f29}
-button.perigo:hover {background:#fcf0e9}
-.dialogo button.perigo {background:#b8482b;border-color:#b8482b;color:white}
-.dialogo button.perigo:hover {background:#9c3c23}
+/* ---------- Número em destaque (composição do parque) ---------- */
+.numero-destaque {color: var(--tinta); font-size: 46px; font-weight: 600; line-height: 1; letter-spacing: -.03em}
+.numero-destaque-texto {margin-top: 6px; color: var(--tinta-2); font-size: 13.5px}
 
-/* Cabeçalho de página com várias ações */
-.page-actions {display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:9px}
-.page-actions .dica-campo {flex-basis:100%;text-align:right}
-.page-head h1 {overflow-wrap:anywhere}
-.voltar {font-size:14px;margin-bottom:-10px}
-.voltar a {color:var(--muted);text-decoration:none;font-weight:600}
-.voltar a:hover {color:var(--ink)}
+/* ---------- Atividade recente ---------- */
+.atividade {display: grid; padding: 0; list-style: none}
+.atividade li {position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; column-gap: 12px; padding-bottom: 14px}
+.atividade li:last-child {padding-bottom: 0}
+.atividade li:not(:last-child)::after {content: ""; position: absolute; left: 15.5px; top: 35px; bottom: 3px; width: 1px; background: var(--linha)}
+.atividade-icone {display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--linha); border-radius: 50%; background: var(--fundo-2); color: var(--tinta-2); font-size: 14px}
+.atividade li:first-child .atividade-icone {border-color: var(--carbono); background: var(--carbono); color: var(--laranja)}
+.atividade-texto {display: grid; gap: 1px; min-width: 0}
+.atividade-acao {font-size: 13.5px; font-weight: 600}
+.atividade-detalhe {color: var(--tinta-2); font-size: 13px}
+.atividade time {padding-top: 1px; white-space: nowrap}
 
-/* Carregamento, vazio e erro */
-.carregando {display:flex;align-items:center;gap:10px;color:var(--muted)}
-.spinner {width:16px;height:16px;border-radius:50%;border:2px solid #c8d3d7;border-top-color:#df6839;animation:girar .8s linear infinite;flex:none}
-@keyframes girar {to {transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce) {.spinner {animation:none}}
-.estado-vazio {color:var(--muted);padding:6px 0}
-.erro-consulta {display:grid;gap:10px;justify-items:start}
-form > .alerta {margin-bottom:16px}
-fieldset:disabled {opacity:.75}
+/* ---------- Tabelas: prazos e atrasos ---------- */
+.prazo {color: var(--tinta-2); font-size: 13px}
+tr.linha-atrasada td {background: #fffafa}
+tr.linha-atrasada td:first-child {box-shadow: inset 3px 0 0 var(--critico)}
 
-/* Contagem ao lado do título da lista */
-.contagem {position:absolute;right:24px;top:28px;font-size:13px;color:var(--muted)}
+/* ---------- Lista de equipamentos: abas, busca e contagem ---------- */
+.cartao-lista > .cartao-cabecalho {position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap}
+.barra-lista {display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; margin-bottom: 16px}
+.filtros {display: flex; flex: 1 1 0; min-width: 0; flex-wrap: wrap; align-items: center; gap: 12px 16px}
+.abas {display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border: 1px solid var(--linha); border-radius: 10px; background: var(--fundo)}
+.aba {gap: 7px; min-height: 32px; padding: 5px 11px; border: 0; border-radius: 7px; background: transparent; color: var(--tinta-2); font-size: 13px}
+.aba:hover {background: rgba(255, 255, 255, .75); color: var(--tinta)}
+.aba[aria-pressed="true"] {background: var(--superficie); color: var(--tinta); box-shadow: 0 0 0 1px var(--linha), 0 1px 2px rgba(15, 17, 20, .08)}
+.aba-contagem {min-width: 20px; padding: 0 6px; border-radius: 999px; background: #e5e8eb; color: var(--tinta-2); font-size: 11.5px; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums}
+.aba[aria-pressed="true"] .aba-contagem {background: var(--carbono); color: #fff}
+#form-filtro-equipamentos {display: flex; flex: 1 1 380px; flex-wrap: wrap; align-items: center; gap: 10px}
+#form-filtro-equipamentos label {position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap}
+#form-filtro-equipamentos > p:has(input) {flex: 2 1 200px}
+#form-filtro-equipamentos > p:has(select) {flex: 1 1 170px}
+#form-filtro-equipamentos > p:has(> button) {margin: 0; padding: 0; border: 0}
+#form-filtro-equipamentos input[type="search"] {padding-left: 36px; background: var(--superficie) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17' viewBox='0 0 24 24' fill='none' stroke='%235b636b' stroke-width='1.9' stroke-linecap='round'%3E%3Ccircle cx='10.75' cy='10.75' r='6.25'/%3E%3Cpath d='m19.5 19.5-4.25-4.25'/%3E%3C/svg%3E") no-repeat 11px 50%}
+.contagem {margin-left: auto; color: var(--tinta-2); font-size: 13px; white-space: nowrap}
 
-/* Linha de empréstimo atrasado */
-tr.linha-atrasada td {background:#fffaf7}
+/* ---------- Detalhes do equipamento ---------- */
+.detalhes {display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 24px}
+.detalhes dt {margin-bottom: 6px; color: var(--tinta-2); font-size: 12.5px; font-weight: 500}
+.detalhes dd {font-weight: 600}
+.detalhes .largo {grid-column: 1 / -1}
+.detalhes .largo dd {font-weight: 400}
 
-/* Dados do equipamento na tela de detalhes */
-.detalhes {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 24px}
-.detalhes dt {font-size:12px;font-weight:650;color:var(--muted);margin-bottom:4px}
-.detalhes dd {margin:0;font-weight:600}
-.detalhes .largo {grid-column:1/-1}
-.detalhes .largo dd {font-weight:400}
+/* ---------- Formulários de cadastro e edição ---------- */
+.formulario {max-width: 860px}
 
-/* Janela de confirmação */
-.dialogo {border:1px solid var(--edge);border-radius:12px;padding:24px;max-width:min(440px,calc(100% - 32px));color:var(--ink);box-shadow:0 20px 50px rgba(18,32,42,.25)}
-.dialogo::backdrop {background:rgba(20,32,40,.45)}
-.dialogo h2 {font:600 26px/1.1 var(--display);margin-bottom:12px}
-.dialogo-corpo {font-size:15px;color:#33434d}
-.dialogo-acoes {display:flex;justify-content:flex-end;gap:9px;margin-top:22px}
+/* ---------- Estado vazio ---------- */
+.estado-vazio-bloco {display: grid; justify-items: center; gap: 6px; padding: 40px 16px; text-align: center}
+.estado-vazio-icone {display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 6px; border: 1px solid var(--linha); border-radius: 12px; background: var(--fundo-2); color: var(--tinta-2)}
+.estado-vazio-titulo {font-size: 15px; font-weight: 600}
+.estado-vazio-texto {max-width: 46ch; color: var(--tinta-2)}
+.estado-vazio-bloco .button, .estado-vazio-bloco button {margin-top: 10px}
 
-/* Notificações temporárias */
-.notificacoes {position:fixed;right:20px;bottom:20px;z-index:10;display:grid;gap:8px;width:min(380px,calc(100% - 40px))}
-.notificacao {display:flex;align-items:start;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:9px;font-size:14px;font-weight:550;box-shadow:0 8px 24px rgba(18,32,42,.16);background:#edf3f7}
-.notificacao .fechar {min-height:0;padding:0 4px;border:0;background:transparent;font-size:20px;line-height:1;color:inherit}
+/* ---------- Exclusão ---------- */
+button.perigo {border-color: var(--critico-borda); background: var(--superficie); color: var(--critico-texto)}
+button.perigo:hover {border-color: #ecaaa4; background: var(--critico-fundo)}
+button.perigo:disabled {border-color: var(--linha); background: #f1f2f4; color: #979ea5}
 
-@media (max-width:1023px) {
-  .detalhes {grid-template-columns:repeat(2,minmax(0,1fr))}
+/* ---------- Janela de confirmação ---------- */
+.dialogo {width: min(440px, calc(100% - 32px)); padding: 24px; border: 1px solid var(--linha); border-radius: 14px; color: var(--tinta); box-shadow: 0 24px 64px rgba(15, 17, 20, .3)}
+.dialogo::backdrop {background: rgba(15, 17, 20, .55)}
+.dialogo-icone {display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 14px; border-radius: 10px; background: var(--critico-fundo); color: var(--critico)}
+.dialogo h2 {margin-bottom: 8px; font: 600 18px/1.3 var(--body)}
+.dialogo-corpo {color: var(--tinta-2); font-size: 14px}
+.dialogo-corpo strong {color: var(--tinta)}
+.dialogo-acoes {display: flex; justify-content: flex-end; gap: 8px; margin-top: 22px}
+.dialogo button.perigo {border-color: #b42318; background: #b42318; color: #fff}
+.dialogo button.perigo:hover {border-color: #8f1c13; background: #8f1c13}
+
+/* ---------- Notificações temporárias ---------- */
+.notificacoes {position: fixed; right: 20px; bottom: 20px; z-index: 40; display: grid; gap: 8px; width: min(380px, calc(100% - 40px))}
+.notificacao {display: flex; align-items: center; gap: 10px; padding: 11px 10px 11px 14px; border-radius: 10px; background: var(--carbono); color: #fff; font-size: 13.5px; font-weight: 500; box-shadow: 0 12px 32px rgba(15, 17, 20, .28)}
+.notificacao-icone {color: #2fbf71}
+.notificacao-erro .notificacao-icone {color: #ff7a6e}
+.notificacao .fechar {display: grid; place-items: center; width: 28px; height: 28px; min-height: 0; margin-left: auto; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--carbono-texto)}
+.notificacao .fechar:hover {background: var(--carbono-3); color: #fff}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 1100px) {
+  .indicadores {grid-template-columns: repeat(2, minmax(0, 1fr))}
+  .detalhes {grid-template-columns: repeat(2, minmax(0, 1fr))}
 }
-@media (max-width:639px) {
-  .page-actions {justify-content:flex-start}
-  .page-actions .dica-campo {text-align:left}
-  .contagem {position:static;margin:-12px 0 12px}
-  .detalhes {grid-template-columns:1fr}
-  td[data-label="Ações"] .acoes-linha {justify-content:flex-end}
+@media (max-width: 639px) {
+  .indicadores {gap: 10px}
+  .indicadores-3 {grid-template-columns: repeat(2, minmax(0, 1fr))}
+  .indicadores-3 > :last-child {grid-column: 1 / -1}
+  .barra-lista {flex-direction: column; align-items: stretch}
+  .filtros {flex-basis: auto}
+  .indicador {padding: 14px}
+  .indicador-valor {font-size: 26px}
+  .aviso-critico {display: grid; grid-template-columns: 36px minmax(0, 1fr); align-items: start}
+  .aviso-critico .button {grid-column: 1 / -1; margin-left: 0}
+  .abas {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%}
+  #form-filtro-equipamentos {flex-basis: 100%}
+  #form-filtro-equipamentos > p:has(> button) {flex: 1 1 100%}
+  #form-filtro-equipamentos > p:has(> button) button {width: 100%}
+  .contagem {margin-left: 0; text-align: right}
+  .detalhes {grid-template-columns: minmax(0, 1fr)}
+  .notificacoes {bottom: calc(76px + env(safe-area-inset-bottom))}
+  td.coluna-acoes .acoes-linha {margin-right: -6px}
 }

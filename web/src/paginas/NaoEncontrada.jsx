@@ -1,12 +1,16 @@
 import { Link } from "react-router-dom";
 import CabecalhoPagina from "../componentes/ui/CabecalhoPagina.jsx";
+import EstadoVazio from "../componentes/ui/EstadoVazio.jsx";
 
 export default function NaoEncontrada() {
   return (
     <>
       <CabecalhoPagina titulo="Página não encontrada" />
-      <p>O endereço acessado não existe no Ferrum.</p>
-      <p><Link className="button" to="/">Ir para a visão geral</Link></p>
+      <div className="cartao">
+        <EstadoVazio titulo="Este endereço não existe no Ferrum" acao={<Link className="button primary" to="/">Ir para a visão geral</Link>}>
+          Confira o endereço digitado ou use o menu para navegar.
+        </EstadoVazio>
+      </div>
     </>
   );
 }

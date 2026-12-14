@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useFerrum } from "../../estado/FerrumContext.jsx";
 import { motivoBloqueioExclusao } from "../../util/regras.js";
 import DialogoConfirmacao from "../ui/DialogoConfirmacao.jsx";
+import Icone from "../ui/Icone.jsx";
 
 /**
  * Botão de exclusão com confirmação. Usado na listagem e na tela de detalhes.
@@ -32,13 +33,13 @@ export default function ExcluirEquipamento({ equipamento, compacto = false, aoEx
     <>
       <button
         type="button"
-        className={compacto ? "btn-link btn-perigo" : "perigo"}
+        className={compacto ? "icone-botao icone-perigo" : "perigo"}
         disabled={Boolean(bloqueio)}
-        title={bloqueio ? `Não pode ser excluído: ${bloqueio}` : undefined}
+        title={bloqueio ? `Não pode ser excluído: ${bloqueio}` : compacto ? "Excluir" : undefined}
         onClick={() => setConfirmando(true)}
       >
-        Excluir
-        <span className="visualmente-oculto"> {equipamento.nome}</span>
+        {compacto ? <Icone nome="lixeira" tamanho={17} /> : "Excluir"}
+        <span className="visualmente-oculto">{compacto ? "Excluir" : ""} {equipamento.nome}</span>
       </button>
       {bloqueio && !compacto && <small className="dica-campo">Exclusão indisponível: {bloqueio}</small>}
       <DialogoConfirmacao

@@ -6,6 +6,7 @@ import App from "./App.jsx";
 import "./estilos/assets.css";
 import "./estilos/style.css";
 import "./estilos/app.css";
+import "./estilos/graficos.css";
 
 // Ponto de entrada: o roteador e o estado global envolvem toda a aplicação,
 // então qualquer componente pode navegar e acessar o estado compartilhado.
